@@ -42,7 +42,7 @@ jobs:
           sudo python3 getepg/getepg.py --file release/guide.xml
 
       - name: Upload files to R2
-        uses: randomairborne/r2-release@main
+        uses: ryand56/r2-upload-action@latest
         with:
           r2-account-id: ${{ secrets.R2_ACCOUNT_ID }}
           r2-access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
