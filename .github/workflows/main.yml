@@ -42,21 +42,21 @@ jobs:
           sudo python3 getepg/getepg.py --file release/guide.xml
 
       - name: Upload epgfile to R2
-        uses: magicwallet/r2-upload@main
+        uses: randomairborne/r2-release@main
         with:
           endpoint: ${{ secrets.R2_ENDPOINT }}
-          access_key_id: ${{ secrets.R2_ACCESS_KEY_ID }}
-          secret_access_key: ${{ secrets.R2_ACCESS_SECRET_KEY }}
+          accesskeyid: ${{ secrets.R2_ACCESS_KEY_ID }}
+          secretaccesskey: ${{ secrets.R2_ACCESS_SECRET_KEY }}
           bucket: ${{ secrets.R2_BUCKET }}
           file: release/guide.xml
           destination: 'guide.xml'
 
       - name: Upload playlist to R2
-        uses: magicwallet/r2-upload@main
+        uses: randomairborne/r2-release@main
         with:
           endpoint: ${{ secrets.R2_ENDPOINT }}
-          access_key_id: ${{ secrets.R2_ACCESS_KEY_ID }}
-          secret_access_key: ${{ secrets.R2_ACCESS_SECRET_KEY }}
+          accesskeyid: ${{ secrets.R2_ACCESS_KEY_ID }}
+          secretaccesskey: ${{ secrets.R2_ACCESS_SECRET_KEY }}
           bucket: ${{ secrets.R2_BUCKET }}
           file: release/TV-IPV4.m3u
           destination: 'TV-IPV4.m3u'
