@@ -41,26 +41,16 @@ jobs:
           sudo pip3 install -r getepg/requirements.txt
           sudo python3 getepg/getepg.py --file release/guide.xml
 
-      - name: Upload epgfile to R2
+      - name: Upload files to R2
         uses: randomairborne/r2-release@main
         with:
-          endpoint: ${{ secrets.R2_ENDPOINT }}
-          accesskeyid: ${{ secrets.R2_ACCESS_KEY_ID }}
-          secretaccesskey: ${{ secrets.R2_ACCESS_SECRET_KEY }}
-          bucket: ${{ secrets.R2_BUCKET }}
-          file: release/guide.xml
-          destination: 'guide.xml'
+          r2-account-id: ${{ secrets.R2_ACCOUNT_ID }}
+          r2-access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          r2-secret-access-key: ${{ secrets.R2_ACCESS_SECRET_KEY }}
+          r2-bucket: ${{ secrets.R2_BUCKET }}
+          source-dir: release
+          destination-dir: ./
 
-      - name: Upload playlist to R2
-        uses: randomairborne/r2-release@main
-        with:
-          endpoint: ${{ secrets.R2_ENDPOINT }}
-          accesskeyid: ${{ secrets.R2_ACCESS_KEY_ID }}
-          secretaccesskey: ${{ secrets.R2_ACCESS_SECRET_KEY }}
-          bucket: ${{ secrets.R2_BUCKET }}
-          file: release/TV-IPV4.m3u
-          destination: 'TV-IPV4.m3u'
-        
       - name: push release
         run: |
           git -C release config --local user.name github-actions
