@@ -41,8 +41,8 @@ jobs:
           sudo pip3 install -r getepg/requirements.txt
           sudo python3 getepg/getepg.py --file release/guide.xml
           sudo mkdir r2
-          cp release/guide.xml r2
-          cp release/TV-IPV4.m3u r2
+          sudo cp release/guide.xml r2
+          sudo cp release/TV-IPV4.m3u r2
 
       - name: Upload files to R2
         uses: ryand56/r2-upload-action@latest
