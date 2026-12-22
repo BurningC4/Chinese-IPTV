@@ -40,6 +40,9 @@ jobs:
         run: |
           sudo pip3 install -r getepg/requirements.txt
           sudo python3 getepg/getepg.py --file release/guide.xml
+          sudo mkdir r2
+          cp release/guide.xml r2
+          cp release/TV-IPV4.m3u r2
 
       - name: Upload files to R2
         uses: ryand56/r2-upload-action@latest
@@ -48,7 +51,7 @@ jobs:
           r2-access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
           r2-secret-access-key: ${{ secrets.R2_ACCESS_SECRET_KEY }}
           r2-bucket: ${{ secrets.R2_BUCKET }}
-          source-dir: release
+          source-dir: r2
           destination-dir: ./
 
       - name: push release
